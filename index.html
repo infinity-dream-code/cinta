@@ -48,6 +48,11 @@ button:hover,button:focus-visible{transform:scale(1.07);box-shadow:0 0 28px #ff4
 #dot{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px #fff;opacity:0}
 #dot.go{animation:dot 1.4s forwards}
 @keyframes dot{0%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(0)}}
+/* keterbacaan teks */
+#warm{background:radial-gradient(circle at 50% 35%,#a81f58,#560c38 45%,#1c0317)}
+h1,h2,p{text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
+.scene p:not(.hint),#yay{background:rgba(18,3,26,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:1rem 1.4rem}
+#yay{left:5vw;right:5vw;max-width:34rem;margin:0 auto}
 </style>
 </head>
 <body>
@@ -66,7 +71,7 @@ button:hover,button:focus-visible{transform:scale(1.07);box-shadow:0 0 28px #ff4
 <script>
 // ===== GANTI DENGAN KATA-KATAMU SENDIRI =====
 const NAMA='Aura', PENGIRIM='Niko';
-const PESAN=['Aura, ada yang mau aku bilang.','Awalnya biasa saja, lalu kamu makin sering mampir di pikiranku.','Aku nggak janji selalu sempurna, tapi aku janji akan jujur.'];
+const PESAN=[NAMA+', ada yang mau aku bilang.','Awalnya biasa saja, lalu kamu makin sering mampir di pikiranku.','Aku nggak janji selalu sempurna, tapi aku janji akan jujur.'];
 // ============================================
 
 const $=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,ms));
