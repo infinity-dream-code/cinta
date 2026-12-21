@@ -154,13 +154,13 @@ function ridge(x,y,o){let s=0,a=.55,w=1;for(let i=0;i<o;i++){let n=1-Math.abs(vn
 const ss=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
 // Render medan gunung 3D sekali saja: versi malam dan versi fajar
 function terrain(cw,ly,f,z0,z1,top,line,h0,h1,height){
-  const q=Math.min(1.4,1500/cw),sw=Math.round(cw*q),sh=Math.round(ly*q);
+  const q=Math.min(devicePixelRatio||1,2,2400/cw),sw=Math.round(cw*q),sh=Math.round(ly*q);
   const pals=[{rock:[55,60,94],snow:[208,218,248],tree:[20,28,50],amb:[.5,.56,.82],sun:[.8,.82,.98],haze:[112,106,165]},
               {rock:[86,60,88],snow:[238,218,228],tree:[34,30,52],amb:[.52,.46,.74],sun:[1.2,.72,.52],haze:[188,130,156]}];
   const cs=pals.map(()=>{const c=document.createElement('canvas');c.width=sw;c.height=sh;return c}),im=cs.map(c=>c.getContext('2d').createImageData(sw,sh));
   for(let sx=0;sx<sw;sx++){
     const dir=(sx/q-cw/2)/f;let ymin=sh,prev=null;
-    for(let d=z0;d<z1&&ymin>0;d*=1.0035){
+    for(let d=z0;d<z1&&ymin>0;d*=1.0025){
       const X=dir*d,h=height(X,d),y=(ly-h*f/d)*q;
       if(y>=ymin)continue;
       const e=d*.004,nx=(h-height(X+e,d))/e,nz=(h-height(X,d+e))/e,len=Math.hypot(nx,1,nz),
@@ -171,8 +171,8 @@ function terrain(cw,ly,f,z0,z1,top,line,h0,h1,height){
       const col=pals.map(p=>[0,1,2].map(k=>{let v=(p.rock[k]+(p.snow[k]-p.rock[k])*snow)*(p.amb[k]+lit*p.sun[k]);v+=(p.tree[k]-v)*wood;v*=grain;return v+(p.haze[k]-v)*hz}));
       const from=prev||col,y0=Math.max(0,Math.floor(y));
       for(let py=Math.ceil(ymin)-1;py>=y0;py--){
-        const t=Math.min(1,(ymin-py)/(ymin-y)),i=(py*sw+sx)*4;
-        for(let p=0;p<2;p++){const D=im[p].data;for(let k=0;k<3;k++)D[i+k]=from[p][k]+(col[p][k]-from[p][k])*t;D[i+3]=255}
+        const t=Math.min(1,(ymin-py)/(ymin-y)),i=(py*sw+sx)*4,gr=(hash(sx,py)-.5)*9;
+        for(let p=0;p<2;p++){const D=im[p].data;for(let k=0;k<3;k++)D[i+k]=from[p][k]+(col[p][k]-from[p][k])*t+gr;D[i+3]=255}
       }
       ymin=y;prev=col;
     }
@@ -195,10 +195,9 @@ function forest(){
   return{n:c,d:c,h:1};
 }
 function buildMountains(){
-  const cw=W*1.6,ly=H*.815,f=H*.9,span=cw/f*11,hx=-.05*span,R=Math.min(5.5,span*.42);
-  const far=(x,d)=>{const m=ss(8.2,9.8,d);if(!m)return 0;const c=Math.max(0,1-Math.hypot(x-hx,(d-11.3)*1.25)/R);return m*(ridge(x*.21+3.1,d*.21,8)*2.9+(c?c**1.5*3.7*(.65+.6*ridge(x*.75,d*.75,6)):0))};
-  const mid=(x,d)=>{const m=ss(4.2,5.4,d);return m?m*ridge(x*.42+9.7,d*.42,8)*1.45:0};
-  layers=[terrain(cw,ly,f,8.2,14,5.2,.46,.12,.4,far),terrain(cw,ly,f,4.2,7.2,1.7,.76,.04,.26,mid),forest()];
+  const cw=W*1.6,ly=H*.815,f=H*.9;
+  const range=(ox,fq,amp)=>(x,d)=>{const m=ss(4.2,5.4,d);return m?m*ridge(x*fq+ox,d*fq,8)*amp:0};
+  layers=[terrain(cw,ly,f,4.2,7.2,2,.56,.2,.34,range(3.1,.29,2.1)),terrain(cw,ly,f,4.2,7.2,1.7,.76,.04,.26,range(9.7,.42,1.45)),forest()];
 }
 function pine(a,y,h){z.fillStyle='#070a18';for(let i=0;i<4;i++){const b=y-i*h*.2,w=h*(.28-i*.05);z.beginPath();z.moveTo(a-w,b);z.lineTo(a,b-h*.42);z.lineTo(a+w,b);z.fill()}}
 function scene(t,yes){
