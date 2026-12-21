@@ -7,39 +7,58 @@
 <link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Karla:wght@400;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:Karla,sans-serif;text-align:center}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#000;color:#fff;font-family:Karla,sans-serif;text-align:center}
 #tv,#warm,#flash,canvas,main{position:absolute;inset:0;width:100%;height:100%}
 #tv{position:fixed;overflow:hidden;background:linear-gradient(#070c28,#252562 45%,#6d5590 72%,#14163a)}
-#warm{background:radial-gradient(circle at 50% 35%,#ff5c8a,#8a1550 45%,#2a0524);opacity:0;transition:opacity 2s}
+#warm{background:linear-gradient(#16204e,#5b3f7c 42%,#d98a72 70%,#1c1430);opacity:0;transition:opacity 2s}
 .yes #warm{opacity:1}
 section{position:absolute;left:0;right:0;bottom:6vh;padding:0 6vw;animation:in 1s both}
 [hidden]{display:none!important}
 @keyframes in{from{opacity:0;transform:translateY(30px)}}
-h1,h2{font-family:Parisienne,cursive;font-weight:400;text-shadow:0 0 24px #ff4d79}
+h1,h2{font-family:Parisienne,cursive;font-weight:400}
 h1{font-size:clamp(2.8rem,11vw,5.5rem)}h2{font-size:clamp(2rem,8vw,3.4rem);margin:1.5rem 0}
 p{font-size:clamp(1rem,4vw,1.3rem);line-height:1.6;margin:.4rem auto;max-width:32rem}
-#ask{top:0;bottom:0;padding:0;overflow-y:auto;animation:none;scrollbar-width:none;transition:opacity .6s}
+h1,h2,p{text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
+#ask{top:0;bottom:0;padding:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;touch-action:pan-y;animation:none;scrollbar-width:none;transition:opacity .6s}
 #msg{display:contents}
-#yay{bottom:32vh}
 .scene{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 8vw 23vh}
-.scene p{font-size:clamp(1.3rem,5vw,2rem);text-shadow:0 2px 14px #12031a}
+.scene p{font-size:clamp(1.3rem,5vw,2rem)}
 .scene p span{display:inline-block;opacity:0;transform:translateY(24px);filter:blur(8px);transition:.7s}
 .scene.on p span{opacity:1;transform:none;filter:none}
 .scene .hint{font-size:.9rem;opacity:.75;animation:float 2s infinite}
+.scene p:not(.hint),#yay{background:rgba(18,3,26,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:1rem 1.4rem}
+#yay{bottom:32vh;left:5vw;right:5vw;max-width:34rem;margin:0 auto}
 button{margin:.6rem;padding:1rem 2rem;border-radius:99px;border:2px solid #ff8fab;background:transparent;color:#fff;font:800 1.05rem Karla,sans-serif;cursor:pointer;transition:.3s}
 button:hover,button:focus-visible{transform:scale(1.07);box-shadow:0 0 28px #ff4d79}
 #buka,#yes{background:#ff4d79;border-color:#ff4d79;animation:beat 1.4s infinite}
 @keyframes beat{15%{box-shadow:0 0 0 10px rgba(255,77,121,.25)}45%{box-shadow:0 0 0 22px rgba(255,77,121,0)}}
 #open{top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.env{position:relative;width:240px;height:160px;background:#ffd1dc;border-radius:10px;perspective:700px;animation:float 3s ease-in-out infinite;box-shadow:0 20px 60px rgba(255,77,121,.45)}
-@keyframes float{50%{transform:translateY(-14px) rotate(2deg)}}
-.flap,.paper,.seal{position:absolute}
-.flap{inset:0 0 auto;height:95px;background:#ff8fab;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s;z-index:2}
-.paper{inset:14px 18px;background:#fff;border-radius:6px;color:#ff4d79;font:2rem/130px Parisienne,cursive;transition:transform .8s .5s}
-.seal{left:96px;top:68px;width:48px;height:48px;border-radius:50%;background:#c9184a;font-size:26px;line-height:48px;z-index:3;transition:.4s}
-.opened .flap{transform:rotateX(180deg);z-index:0}
-.opened .paper{transform:translateY(-95px);z-index:1}
-.opened .seal{opacity:0;transform:scale(2)}
+
+/* ===== AMPLOP ===== */
+.env{position:relative;width:280px;height:180px;perspective:900px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45))}
+@keyframes float{50%{transform:translateY(-10px) rotate(1deg)}}
+.back,.front,.paper,.flap,.seal,.flap i,.seal i,.front:before,.front:after{position:absolute}
+.back,.front,.front:before,.front:after,.flap i{inset:0}
+.back{background:#b9827c;border-radius:6px}
+.paper{left:14px;right:14px;top:10px;height:160px;z-index:2;background:repeating-linear-gradient(#fffaf2 0 23px,#eadfd6 24px);border-radius:3px;color:#a3123f;font:2.3rem/90px Parisienne,cursive;box-shadow:0 -2px 10px rgba(0,0,0,.2);transition:transform 1s 1.2s cubic-bezier(.3,.7,.2,1)}
+.front{z-index:3;filter:drop-shadow(0 -2px 3px rgba(60,20,20,.25))}
+.front:before,.front:after{content:""}
+.front:before{background:linear-gradient(90deg,#efc9bd,#f8ddd2 50%,#e9bfb4);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.front:after{background:linear-gradient(#fbe6dc,#ecc5b9);clip-path:polygon(0 100%,50% 46%,100% 100%)}
+.flap{left:0;right:0;top:0;height:108px;z-index:4;transform-origin:top;transform-style:preserve-3d;transition:transform .8s .4s ease-in-out,z-index 0s .8s}
+.flap i{backface-visibility:hidden;background:linear-gradient(#f6d8cc,#e3b2a7);clip-path:polygon(0 0,100% 0,50% 100%)}
+.flap i+i{background:#cf9d94;transform:rotateX(180deg);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.seal{left:114px;top:80px;width:52px;height:52px;z-index:5}
+.seal i{inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8456b,#9d0f35 65%,#6e0822);box-shadow:inset 0 0 0 5px rgba(0,0,0,.18);font:normal 24px/52px serif;color:#ffc2d1;clip-path:polygon(0 0,55% 0,43% 35%,58% 62%,46% 100%,0 100%);transition:.5s ease-in}
+.seal i+i{clip-path:polygon(55% 0,100% 0,100% 100%,46% 100%,58% 62%,43% 35%)}
+.opened .seal i{transform:translate(-22px,30px) rotate(-35deg);opacity:0}
+.opened .seal i+i{transform:translate(22px,36px) rotate(30deg)}
+.opened .flap{transform:rotateX(180deg);z-index:1}
+.opened .paper{transform:translateY(-105px)}
+.env.opened{animation:pergi .6s 2.4s forwards}
+@keyframes pergi{to{transform:scale(1.2);opacity:0}}
+
+/* ===== TV MATI ===== */
 #flash{background:#fff;opacity:0;pointer-events:none}
 #tv.off{animation:off 1.2s cubic-bezier(.6,0,.3,1) forwards}
 .off #flash{animation:fl 1.2s forwards}
@@ -48,11 +67,6 @@ button:hover,button:focus-visible{transform:scale(1.07);box-shadow:0 0 28px #ff4
 #dot{position:fixed;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 30px 10px #fff;opacity:0}
 #dot.go{animation:dot 1.4s forwards}
 @keyframes dot{0%{opacity:1;transform:scale(1.5)}100%{opacity:0;transform:scale(0)}}
-/* keterbacaan teks */
-#warm{background:linear-gradient(#16204e,#5b3f7c 42%,#d98a72 70%,#1c1430)}
-h1,h2,p{text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
-.scene p:not(.hint),#yay{background:rgba(18,3,26,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:24px;padding:1rem 1.4rem}
-#yay{left:5vw;right:5vw;max-width:34rem;margin:0 auto}
 </style>
 </head>
 <body>
@@ -61,7 +75,7 @@ h1,h2,p{text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.6)}
   <canvas id="bg" aria-hidden="true"></canvas>
   <canvas id="c" aria-hidden="true"></canvas>
   <main>
-    <section id="open"><div class="env" id="env"><div class="paper">untukmu</div><div class="flap"></div><div class="seal">♥</div></div><h2 id="hi"></h2><button id="buka">Buka surat</button></section>
+    <section id="open"><div class="env" id="env"><div class="back"></div><div class="paper">untukmu</div><div class="front"></div><div class="flap"><i></i><i></i></div><div class="seal"><i>♥</i><i>♥</i></div></div><h2 id="hi"></h2><button id="buka">Buka surat</button></section>
     <section id="ask" hidden><div id="msg"></div><div class="scene"><h1 id="q">Mau jadi pacarku?</h1><div id="btns"><button id="yes">Iya, aku mau</button><button id="no">Maaf, belum bisa</button></div></div></section>
     <section id="yay" hidden><h1 id="thx"></h1><p>Mulai hari ini, ceritanya punya dua tokoh utama.</p><p id="from"></p></section>
   </main>
@@ -110,7 +124,7 @@ function frame(ms){
   const beat=1+.08*Math.max(0,Math.sin(t*5))**8+.05*Math.max(0,Math.sin(t*5-.9))**8,S=Math.min(W*.9/34,H*.36/30);
   P.forEach((p,i)=>{
     let tx,ty;
-    if(mode==='heart'){const K=S*beat*(.8+sp*.2);tx=W/2-mx*45+p.hx*K;ty=H*.29-my*25+p.hy*K}
+    if(mode==='heart'){const K=S*beat*(.8+sp*.2);tx=W/2+p.hx*K;ty=H*.29+p.hy*K}
     else if(mode==='name'&&pts.length){const q=pts[i*pts.length/N|0];tx=q[0]+Math.sin(t*3+i)*1.5;ty=q[1]+Math.cos(t*3+i)*1.5}
     if(tx!==undefined){p.vx=(p.vx+(tx-p.x)*.012)*.87;p.vy=(p.vy+(ty-p.y)*.012)*.87}
     else if(mode==='suck'){const dx=W/2-p.x,dy=H/2-p.y;p.vx=(p.vx+dx*.02-dy*.01)*.82;p.vy=(p.vy+dy*.02+dx*.01)*.82}
@@ -126,16 +140,13 @@ function frame(ms){
   rings.forEach(r=>{r.r+=14;x.strokeStyle=`rgba(255,209,220,${Math.max(0,1-r.r/Math.max(W,H))})`;x.lineWidth=5;x.beginPath();x.arc(W/2,H*.3,r.r,0,TAU);x.stroke()});
   requestAnimationFrame(frame);
 }
-// ===== PARALLAX =====
-const bg=$('bg'),z=bg.getContext('2d');let sp=0,mx=0,my=0,gx=0,gy=0,hold=0;
-const lim=v=>Math.max(-.5,Math.min(.5,v));
-addEventListener('pointermove',e=>{gx=e.clientX/W-.5;gy=e.clientY/H-.5});
-addEventListener('deviceorientation',e=>{if(e.gamma!=null){gx=lim(e.gamma/50);gy=lim((e.beta-45)/80)}});
+// ===== PEMANDANGAN =====
+const bg=$('bg'),z=bg.getContext('2d');let sp=0,hold=0;
 const ST=Array.from({length:150},()=>[R(),R(),R()*1.4+.3,R()*7]);
 function dot(a,c,r,f){z.beginPath();z.arc(a,c,r,0,TAU);z.fillStyle=f;z.fill()}
 function love(a,c,s,f){z.fillStyle=f;z.beginPath();z.moveTo(a,c+s*.35);z.bezierCurveTo(a-s,c-s*.35,a-s*.5,c-s,a,c-s*.35);z.bezierCurveTo(a+s*.5,c-s,a+s,c-s*.35,a,c+s*.35);z.fill()}
 function hill(base,amp,fq,seed,col,d){
-  const y=i=>{const q=(i+sp*W*.6*d+mx*70*d)*fq+seed;return H*(base+(1-sp)*.09*d-amp*(Math.sin(q)*.7+Math.sin(q*2.3)*.3))-my*30*d};
+  const y=i=>{const q=(i+sp*W*.6*d)*fq+seed;return H*(base+(1-sp)*.09*d-amp*(Math.sin(q)*.7+Math.sin(q*2.3)*.3))};
   z.beginPath();z.moveTo(0,H);for(let i=0;i<=W+10;i+=10)z.lineTo(i,y(i));z.lineTo(W+10,H);z.fillStyle=col;z.fill();return y;
 }
 function person(a,y,girl,walk,t,k){
@@ -203,15 +214,15 @@ function pine(a,y,h){z.fillStyle='#070a18';for(let i=0;i<4;i++){const b=y-i*h*.2
 function scene(t,yes){
   if(bg.width!==cv.width||bg.height!==cv.height){bg.width=cv.width;bg.height=cv.height;z.setTransform(cv.width/W,0,0,cv.height/H,0,0)}
   const a=$('ask'),goal=yes?1:a.hidden?0:a.scrollTop/Math.max(1,a.scrollHeight-a.clientHeight);
-  sp+=(goal-sp)*.07;mx+=(gx-mx)*.05;my+=(gy-my)*.05;
+  sp+=(goal-sp)*.07;
   z.clearRect(0,0,W,H);
-  ST.forEach(s=>dot(s[0]*W-mx*18,(s[1]*H-sp*H*.2+H)%H,s[2],`rgba(255,255,255,${.5+.4*Math.sin(t*2+s[3])})`));
-  const ox=W*.82-mx*30;
-  z.shadowColor='#dfe6ff';z.shadowBlur=60;dot(ox,H*(.3-sp*.18)-my*15,Math.min(W,H)*.075,'#f4f2ff');z.shadowBlur=0;
+  ST.forEach(s=>dot(s[0]*W,(s[1]*H-sp*H*.2+H)%H,s[2],`rgba(255,255,255,${.5+.4*Math.sin(t*2+s[3])})`));
+  const ox=W*.82;
+  z.shadowColor='#dfe6ff';z.shadowBlur=60;dot(ox,H*(.3-sp*.18),Math.min(W,H)*.075,'#f4f2ff');z.shadowBlur=0;
   if(W!==lw||Math.abs(H-lh)>140){lw=W;lh=H;buildMountains()}
   dawn+=((yes?1:0)-dawn)*.015;
   const ly=H*(.815+(1-sp)*.035),dy=ly-H*.815;
-  const put=(i,d,e)=>{const L=layers[i],px=-W*.3-(sp-.5)*W*.3*d-mx*60*d,al=z.globalAlpha;z.drawImage(L.n,px,dy+e,W*1.6,H*L.h);if(dawn>.01){z.globalAlpha=al*dawn;z.drawImage(L.d,px,dy+e,W*1.6,H*L.h);z.globalAlpha=al}};
+  const put=(i,d,e)=>{const L=layers[i],px=-W*.3-(sp-.5)*W*.3*d,al=z.globalAlpha;z.drawImage(L.n,px,dy+e,W*1.6,H*L.h);if(dawn>.01){z.globalAlpha=al*dawn;z.drawImage(L.d,px,dy+e,W*1.6,H*L.h);z.globalAlpha=al}};
   const all=()=>{put(0,.3,(1-sp)*H*.05);
     const m=z.createLinearGradient(0,H*.68,0,ly);m.addColorStop(0,'rgba(205,190,240,0)');m.addColorStop(1,'rgba(205,190,240,.4)');z.fillStyle=m;z.fillRect(0,H*.68,W,ly-H*.68);
     put(1,.6,0);put(2,1,0)};
@@ -223,7 +234,7 @@ function scene(t,yes){
   for(let i=0;i<9;i++){const w=64-i*5;z.fillRect(ox-w/2+Math.sin(t*2+i)*5,ly+8+i*9,w,2)}
   const front=hill(.915,.01,.006,2,yes?'#100a1c':'#0a0d20',1),k=Math.max(.65,Math.min(W,H)/750)*(1+.45*hold),gap=24*k+W*.36*(1-sp),walk=Math.abs(goal-sp)>.004;
   [.02,.07,.13,.88,.94,.99].forEach((p,i)=>pine(W*p,front(W*p)+8,H*(.09+i%3*.03)));
-  ST.slice(0,30).forEach(q=>dot(q[0]*W+Math.sin(t*.7+q[3])*30-mx*100,H*(.73+q[1]*.3)+Math.cos(t+q[3])*14,2.2,`rgba(255,220,130,${.5+.5*Math.sin(t*3+q[3])})`));
+  ST.slice(0,30).forEach(q=>dot(q[0]*W+Math.sin(t*.7+q[3])*30,H*(.73+q[1]*.3)+Math.cos(t+q[3])*14,2.2,`rgba(255,220,130,${.5+.5*Math.sin(t*3+q[3])})`));
   hold+=((yes&&sp>.93?1:0)-hold)*.03;
   const mid=front(W/2)+3;
   if(hold>.01){const g=z.createRadialGradient(W/2,mid-50*k,0,W/2,mid-50*k,150*k);g.addColorStop(0,`rgba(255,196,107,${.75*hold})`);g.addColorStop(1,'rgba(255,196,107,0)');dot(W/2,mid-50*k,150*k,g)}
@@ -231,13 +242,15 @@ function scene(t,yes){
   if(hold>.85)love(W/2,mid-44*k,9*k*(1+.2*Math.sin(t*6)),'#ff4d79');
   if(sp>.85){z.globalAlpha=Math.min(1,(sp-.85)/.12);love(W/2,front(W/2)-118*k,24*k*(1+.12*Math.sin(t*6)),'#ff4d79');z.globalAlpha=1}
 }
-size();addEventListener('resize',size);requestAnimationFrame(frame);
+size();
+addEventListener('resize',()=>{if(innerWidth!==W||Math.abs(innerHeight-H)>140)size()});
+requestAnimationFrame(frame);
 
 PESAN.forEach((m,n)=>{const d=document.createElement('div');d.className='scene';d.innerHTML='<p>'+m.split(' ').map((w,i)=>`<span style="transition-delay:${i*110}ms">${w}</span>`).join(' ')+'</p>'+(n?'':'<p class="hint">Gulir pelan-pelan ke bawah</p>');$('msg').append(d)});
 const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{root:$('ask'),threshold:.6});
 document.querySelectorAll('.scene').forEach(d=>io.observe(d));
 $('buka').onclick=async e=>{
-  e.target.disabled=true;$('env').classList.add('opened');await sleep(1700);
+  e.target.disabled=true;$('env').classList.add('opened');await sleep(3000);
   $('open').hidden=true;$('ask').hidden=false;mode='heart';
 };
 
